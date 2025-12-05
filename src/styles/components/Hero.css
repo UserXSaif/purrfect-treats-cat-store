@@ -1,0 +1,141 @@
+.hero {
+    background: linear-gradient(135deg, var(--color-cream) 0%, white 100%);
+    padding: var(--spacing-2xl) 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--spacing-2xl);
+}
+
+@media (min-width: 992px) {
+    .hero-container {
+        grid-template-columns: 1fr 1fr;
+        min-height: 80vh;
+        /* Full viewport height minus header roughly */
+    }
+}
+
+/* Content */
+.hero-content {
+    animation: slideUp 0.8s ease-out;
+    text-align: center;
+}
+
+@media (min-width: 992px) {
+    .hero-content {
+        text-align: left;
+    }
+}
+
+.hero-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--color-brown-dark);
+    margin-bottom: var(--spacing-md);
+    font-weight: 800;
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 4.5rem;
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xl);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 992px) {
+    .hero-subtitle {
+        margin-left: 0;
+    }
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+@media (min-width: 992px) {
+    .hero-actions {
+        justify-content: flex-start;
+    }
+}
+
+/* Image */
+.hero-image-wrapper {
+    position: relative;
+    animation: fadeIn 1s ease-out 0.3s backwards;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    max-width: 100%;
+    height: auto;
+    transform: rotate(-3deg);
+    transition: transform 0.5s ease;
+}
+
+.hero-image:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Floating Cards */
+.float-card {
+    position: absolute;
+    background: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--color-brown);
+    animation: float 6s ease-in-out infinite;
+    z-index: 2;
+}
+
+.float-card span {
+    font-size: 1.5rem;
+}
+
+.card-1 {
+    top: 10%;
+    left: 0;
+    animation-delay: 0s;
+}
+
+.card-2 {
+    bottom: 10%;
+    right: 0;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
